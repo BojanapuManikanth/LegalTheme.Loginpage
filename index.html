@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stackly — Legal Practice Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
+
+  <style>
+    /* ── RESET & TOKENS ──────────────────────────────── */
+    *, *::before, *::after { -webkit-box-sizing: border-box; -moz-box-sizing: border-box; box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold:          #B8935A;
+      --gold-light:    #D4AF7A;
+      --gold-dark:     #8B6F43;
+      --ink:           #1C1917;
+      --ink-mid:       #44403C;
+      --ink-light:     #78716C;
+      --cream:         #FAFAF7;
+      --cream-mid:     #F5F5EF;
+      --cream-border:  #E8E6DF;
+      --success:       #2D6A4F;
+      --danger:        #9B2335;
+      --info:          #1E3A5F;
+      --sidebar-w:     220px;
+      --nav-h:         60px;
+      --mob-bar-h:     56px;
+    }
+    html, body { height: 100%; }
+    body { font-family: 'DM Sans', sans-serif; background: #FAFAF7; background: var(--cream); color: #1C1917; color: var(--ink); min-height: 100vh; font-size: 14px; line-height: 1.6; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    h1,h2,h3,.serif { font-family: 'Playfair Display', serif; }
+    a { color: var(--gold); text-decoration: none; }
+    button { font-family: 'DM Sans', sans-serif; cursor: pointer; }
+    input, select, textarea { font-family: 'DM Sans', sans-serif; }
+
+    /* ── TOP NAV ─────────────────────────────────────── */
+    .nav {
+      display: -webkit-box; display: -ms-flexbox; display: flex;
+      -webkit-box-align: center; -ms-flex-align: center; align-items: center;
+      padding: 0 1.5rem;
+      height: 60px; height: var(--nav-h);
+      background: #2C2C2C;
+      position: -webkit-sticky; position: sticky; top: 0; z-index: 300;
+      -webkit-box-shadow: 0 2px 12px rgba(0,0,0,0.15); box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    }
+    .nav-brand { -webkit-flex-shrink: 0; -ms-flex-negative: 0; flex-shrink: 0; cursor: pointer; }
+    .nav-brand img { height: 36px; width: auto; display: block; }
+    .nav-center { -webkit-box-flex: 1; -ms-flex: 1; flex: 1; display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-pack: center; -ms-flex-pack: center; justify-content: center; }
+    .nav-tabs { display: -webkit-box; display: -ms-flexbox; display: flex; gap: 12px; }
+    .nav-tabs > * + * { margin-left: 12px; } /* gap fallback */
+    .nav-tab {
+      padding: 6px 14px; -webkit-border-radius: 6px; border-radius: 6px;
+      font-size: 15px; color: rgba(255,255,255,0.8); cursor: pointer;
+      border: none; background: transparent;
+      -webkit-transition: all 0.2s; -o-transition: all 0.2s; transition: all 0.2s;
+      white-space: nowrap; font-weight: 500;
+      -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .nav-tab.active { background: rgba(255,255,255,0.2); color: #fff; }
+    .nav-tab:hover:not(.active) { color: #fff; background: rgba(255,255,255,0.12); }
+    #nav-tab-login { background: var(--gold); color: #fff; font-weight: 600; border-radius: 8px; }
+    #nav-tab-login:hover { background: #8B6F43; background: var(--gold-dark); color: #fff; -webkit-transform: translateY(-2px); -ms-transform: translateY(-2px); transform: translateY(-2px); -webkit-box-shadow: 0 4px 12px rgba(184,147,90,0.5); box-shadow: 0 4px 12px rgba(184,147,90,0.5); }
+    #nav-tab-login:active { -webkit-transform: scale(0.96) translateY(0); -ms-transform: scale(0.96) translateY(0); transform: scale(0.96) translateY(0); -webkit-box-shadow: none; box-shadow: none; }
+    #nav-tab-login.active { background: var(--gold); color: #fff; }
+    #nav-tab-signup { background: #fff; color: var(--ink); font-weight: 600; border-radius: 8px; }
+    #nav-tab-signup:hover { background: #f0f0f0; color: #1C1917; color: var(--ink); -webkit-transform: translateY(-2px); -ms-transform: translateY(-2px); transform: translateY(-2px); -webkit-box-shadow: 0 4px 12px rgba(0,0,0,0.15); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    #nav-tab-signup:active { -webkit-transform: scale(0.96) translateY(0); -ms-transform: scale(0.96) translateY(0); transform: scale(0.96) translateY(0); -webkit-box-shadow: none; box-shadow: none; }
+    #nav-tab-signup.active { background: #fff; color: var(--ink); }
+    .nav-right { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-orient: vertical; -webkit-box-direction: normal; -ms-flex-direction: column; flex-direction: column; -webkit-box-align: end; -ms-flex-align: end; align-items: flex-end; gap: 1px; min-width: 0; }
+    #nav-welcome { font-size: 13px; color: #fff; font-weight: 500; display: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #nav-email   { font-size: 11px; color: rgba(255,255,255,0.75); display: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Hamburger (mobile) */
+    .mob-menu-btn {
+      display: none; background: none; border: none;
+      color: #CCC; font-size: 22px; padding: 6px; margin-left: auto;
+    }
+
+    /* ── SCREEN ROUTING ──────────────────────────────── */
+    .screen { display: none; -webkit-animation: fadeIn 0.25s ease; animation: fadeIn 0.25s ease; }
+    .screen.active { display: block; }
+    @-webkit-keyframes fadeIn { from { opacity:0; -webkit-transform:translateY(6px); transform:translateY(6px); } to { opacity:1; -webkit-transform:translateY(0); transform:translateY(0); } }
+    @keyframes fadeIn { from { opacity:0; -webkit-transform:translateY(6px); transform:translateY(6px); } to { opacity:1; -webkit-transform:translateY(0); transform:translateY(0); } }
+
+    /* ── AUTH LAYOUT ─────────────────────────────────── */
+    .auth-wrap {
+      display: -ms-grid; display: grid;
+      -ms-grid-columns: 1fr 1fr; grid-template-columns: 1fr 1fr;
+      min-height: calc(100vh - 60px); min-height: calc(100vh - var(--nav-h));
+    }
+    .auth-panel {
+      background: #1C1917; background: var(--ink); padding: 4rem 3rem;
+      display: -webkit-box; display: -ms-flexbox; display: flex;
+      -webkit-box-orient: vertical; -webkit-box-direction: normal; -ms-flex-direction: column; flex-direction: column;
+      -webkit-box-pack: center; -ms-flex-pack: center; justify-content: center;
+    }
+    .auth-panel-title { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 32px; line-height: 1.3; margin-bottom: 1rem; }
+    .auth-panel-sub   { color: #78716C; font-size: 14px; line-height: 1.8; }
+    .auth-divider     { width: 40px; height: 2px; background: var(--gold); margin: 1.5rem 0; border-radius: 1px; }
+    .auth-stat        { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-orient: vertical; -webkit-box-direction: normal; -ms-flex-direction: column; flex-direction: column; gap: 10px; }
+    .auth-stat-item   { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: center; -ms-flex-align: center; align-items: center; gap: 10px; color: #AAA; font-size: 13px; }
+    .auth-stat-dot    { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+    .auth-form-wrap {
+      background: #FAFAF7; background: var(--cream); padding: 3rem 2.5rem;
+      display: -webkit-box; display: -ms-flexbox; display: flex;
+      -webkit-box-orient: vertical; -webkit-box-direction: normal; -ms-flex-direction: column; flex-direction: column;
+      -webkit-box-pack: center; -ms-flex-pack: center; justify-content: center;
+    }
+    .auth-form-title { font-family: 'Playfair Display', serif; font-size: 26px; margin-bottom: 4px; }
+    .auth-form-sub   { font-size: 13px; color: var(--ink-light); margin-bottom: 1.5rem; }
+
+    .form-group { margin-bottom: 14px; }
+    .form-label {
+      display: block; font-size: 11px; font-weight: 500;
+      color: var(--ink-mid); margin-bottom: 5px;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .form-input, .form-select {
+      width: 100%; padding: 10px 14px;
+      border: 1px solid #E8E6DF; border: 0.5px solid var(--cream-border); -webkit-border-radius: 8px; border-radius: 8px;
+      background: #FFF; font-size: 14px; color: #1C1917; color: var(--ink);
+      outline: none; -webkit-transition: border-color 0.2s, box-shadow 0.2s; -o-transition: border-color 0.2s, box-shadow 0.2s; transition: border-color 0.2s, -webkit-box-shadow 0.2s; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-input:focus, .form-select:focus { border-color: #B8935A; border-color: var(--gold); -webkit-box-shadow: 0 0 0 3px rgba(184,147,90,0.12); box-shadow: 0 0 0 3px rgba(184,147,90,0.12); }
+    .form-select { -webkit-appearance: none; -moz-appearance: none; appearance: none; cursor: pointer; }
+    .two-col { display: -ms-grid; display: grid; -ms-grid-columns: 1fr 12px 1fr; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .role-pills { display: -webkit-box; display: -ms-flexbox; display: flex; gap: 8px; margin-bottom: 18px; }
+    .role-pill {
+      -webkit-box-flex: 1; -ms-flex: 1; flex: 1; padding: 10px 6px;
+      border: 1px solid #E8E6DF; border: 0.5px solid var(--cream-border); -webkit-border-radius: 10px; border-radius: 10px;
+      text-align: center; font-size: 12px; cursor: pointer;
+      -webkit-transition: all 0.2s; -o-transition: all 0.2s; transition: all 0.2s; background: #FFF; color: #44403C; color: var(--ink-mid); line-height: 1.5;
+    }
+    .role-pill i { font-size: 18px; display: block; margin-bottom: 3px; }
+    .role-pill.selected { border-color: var(--gold); background: rgba(184,147,90,0.08); color: var(--gold-dark); font-weight: 500; }
+    .role-pill:hover:not(.selected) { border-color: #CCC; background: #FAFAFA; }
+
+    .btn-primary {
+      width: 100%; padding: 12px; background: #B8935A; background: var(--gold);
+      color: #FFF; border: none; -webkit-border-radius: 8px; border-radius: 8px;
+      font-size: 14px; font-weight: 500; cursor: pointer;
+      -webkit-transition: background 0.2s, -webkit-transform 0.1s; -o-transition: background 0.2s, transform 0.1s; transition: background 0.2s, transform 0.1s;
+      margin-top: 6px; letter-spacing: 0.02em;
+    }
+    .btn-primary:hover { background: #8B6F43; background: var(--gold-dark); }
+    .btn-primary:active { -webkit-transform: scale(0.99); -ms-transform: scale(0.99); transform: scale(0.99); }
+
+    .auth-switch { margin-top: 1.25rem; text-align: center; font-size: 13px; color: var(--ink-light); }
+    .auth-link { color: var(--gold); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+
+    .social-row { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-pack: center; -ms-flex-pack: center; justify-content: center; gap: 12px; margin-top: 1rem; }
+    .social-btn {
+      display: -webkit-box; display: -ms-flexbox; display: flex;
+      -webkit-box-align: center; -ms-flex-align: center; align-items: center;
+      -webkit-box-pack: center; -ms-flex-pack: center; justify-content: center;
+      width: 38px; height: 38px; -webkit-border-radius: 50%; border-radius: 50%; border: none; cursor: pointer;
+      -webkit-transition: -webkit-transform 0.18s, -webkit-box-shadow 0.18s; -o-transition: transform 0.18s, box-shadow 0.18s; transition: transform 0.18s, box-shadow 0.18s; text-decoration: none; font-size: 0;
+    }
+    .social-btn:hover { -webkit-transform: translateY(-2px); -ms-transform: translateY(-2px); transform: translateY(-2px); -webkit-box-shadow: 0 4px 14px rgba(0,0,0,0.18); box-shadow: 0 4px 14px rgba(0,0,0,0.18); }
+    .social-fb { background: #1877F2; } .social-li { background: #0A66C2; } .social-tw { background: #1DA1F2; }
+    .social-btn svg { width: 18px; height: 18px; fill: #fff; }
+
+    /* ── DASHBOARD SHELL ─────────────────────────────── */
+    .dash-shell {
+      display: -ms-grid; display: grid;
+      -ms-grid-columns: 220px 1fr; grid-template-columns: 220px 1fr; grid-template-columns: var(--sidebar-w) 1fr;
+      min-height: calc(100vh - 60px); min-height: calc(100vh - var(--nav-h));
+    }
+
+    /* Sidebar */
+    .sidebar { background: var(--ink); padding: 1.25rem 0; overflow-y: auto; position: relative; z-index: 100; }
+    .sidebar-profile {
+      display: -webkit-box; display: -ms-flexbox; display: flex;
+      -webkit-box-align: center; -ms-flex-align: center; align-items: center; gap: 10px;
+      padding: 0 1.25rem 1.25rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06); margin-bottom: 1rem;
+    }
+    .avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 600; flex-shrink: 0;
+    }
+    .sidebar-name { font-size: 13px; color: #CCC; font-weight: 500; }
+    .sidebar-role { font-size: 11px; color: #666; margin-top: 1px; }
+    .sidebar-section { margin-bottom: 1.25rem; }
+    .sidebar-label { padding: 0 1.25rem; font-size: 10px; letter-spacing: 0.1em; color: #444; text-transform: uppercase; margin-bottom: 4px; }
+    .sidebar-item {
+      display: -webkit-box; display: -ms-flexbox; display: flex;
+      -webkit-box-align: center; -ms-flex-align: center; align-items: center; gap: 10px;
+      padding: 9px 1.25rem; font-size: 13px; color: #78716C; cursor: pointer;
+      -webkit-transition: all 0.2s; -o-transition: all 0.2s; transition: all 0.2s; border-left: 2px solid transparent;
+    }
+    .sidebar-item:hover { color: #CCC; background: rgba(255,255,255,0.04); }
+    .sidebar-item.active { color: var(--gold); border-left-color: var(--gold); background: rgba(184,147,90,0.08); }
+    .sidebar-item i { font-size: 16px; }
+    .badge-count { margin-left: auto; background: var(--danger); color: #FFF; font-size: 10px; padding: 1px 6px; border-radius: 10px; }
+
+    /* Sidebar overlay (mobile) */
+    .sidebar-overlay {
+      display: none; position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: rgba(0,0,0,0.5);
+      z-index: 250; -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+    }
+    .sidebar-overlay.open { display: block; }
+
+    /* Sidebar drawer (mobile) */
+    .sidebar-drawer {
+      position: fixed; top: 60px; top: var(--nav-h); left: 0; bottom: 0;
+      width: 260px; background: #1C1917; background: var(--ink);
+      z-index: 260; overflow-y: auto;
+      -webkit-transform: translateX(-100%); -ms-transform: translateX(-100%); transform: translateX(-100%);
+      -webkit-transition: -webkit-transform 0.28s cubic-bezier(0.4,0,0.2,1); -o-transition: transform 0.28s cubic-bezier(0.4,0,0.2,1); transition: transform 0.28s cubic-bezier(0.4,0,0.2,1);
+      padding: 1.25rem 0;
+    }
+    .sidebar-drawer.open { -webkit-transform: translateX(0); -ms-transform: translateX(0); transform: translateX(0); }
+
+    /* Main content */
+    .dash-main { padding: 1.75rem; background: var(--cream-mid); overflow-y: auto; }
+    .dash-header { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-pack: justify; -ms-flex-pack: justify; justify-content: space-between; -webkit-box-align: start; -ms-flex-align: start; align-items: flex-start; margin-bottom: 1.5rem; gap: 12px; }
+    .dash-title { font-family: 'Playfair Display', serif; font-size: 24px; }
+    .dash-sub   { font-size: 12px; color: var(--ink-light); margin-top: 3px; }
+
+    /* Badges */
+    .badge { display: -webkit-inline-box; display: -ms-inline-flexbox; display: inline-flex; -webkit-box-align: center; -ms-flex-align: center; align-items: center; padding: 3px 10px; -webkit-border-radius: 20px; border-radius: 20px; font-size: 11px; font-weight: 500; }
+    .badge-gold    { background: rgba(184,147,90,0.12); color: var(--gold-dark); }
+    .badge-success { background: #EAF3DE; color: #3B6D11; }
+    .badge-danger  { background: #FCEBEB; color: #A32D2D; }
+    .badge-info    { background: #E6F1FB; color: #185FA5; }
+    .badge-gray    { background: #F1EFE8; color: #5F5E5A; }
+    .badge-warn    { background: #FAEEDA; color: #854F0B; }
+
+    /* Buttons */
+    .btn-sm {
+      padding: 5px 12px; -webkit-border-radius: 6px; border-radius: 6px; font-size: 12px; cursor: pointer;
+      -webkit-transition: all 0.2s; -o-transition: all 0.2s; transition: all 0.2s;
+      border: 1px solid #E8E6DF; border: 0.5px solid var(--cream-border); background: #FFF; color: #44403C; color: var(--ink-mid);
+    }
+    .btn-sm:hover { border-color: var(--gold); color: var(--gold-dark); }
+    .btn-gold-sm { background: var(--gold); color: #FFF; border-color: var(--gold); }
+    .btn-gold-sm:hover { background: var(--gold-dark); border-color: var(--gold-dark); }
+
+    /* Stat grid */
+    .stat-grid { display: -ms-grid; display: grid; -ms-grid-columns: 1fr 12px 1fr 12px 1fr 12px 1fr; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 1.5rem; }
+    .stat-grid-3 { grid-template-columns: repeat(3,1fr); }
+    .stat-card { background: #FFF; border: 1px solid #E8E6DF; border: 0.5px solid var(--cream-border); -webkit-border-radius: 12px; border-radius: 12px; padding: 1.1rem; }
+    .stat-num   { font-size: 26px; font-weight: 500; font-family: 'Playfair Display', serif; margin-bottom: 2px; }
+    .stat-label { font-size: 12px; color: var(--ink-light); }
+    .stat-delta { font-size: 11px; margin-top: 5px; }
+    .delta-up { color: var(--success); } .delta-dn { color: var(--danger); }
+
+    /* Cards */
+    .card { background: #FFF; border: 1px solid #E8E6DF; border: 0.5px solid var(--cream-border); -webkit-border-radius: 12px; border-radius: 12px; padding: 1.1rem; margin-bottom: 12px; }
+    .card-title { font-size: 13px; font-weight: 600; margin-bottom: 0.9rem; display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-pack: justify; -ms-flex-pack: justify; justify-content: space-between; -webkit-box-align: center; -ms-flex-align: center; align-items: center; }
+
+    /* Rows */
+    .row { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: center; -ms-flex-align: center; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid #E8E6DF; border-bottom: 0.5px solid var(--cream-border); }
+    .row:last-child { border-bottom: none; }
+    .row-avatar { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; flex-shrink: 0; }
+    .row-info { -webkit-box-flex: 1; -ms-flex: 1; flex: 1; min-width: 0; }
+    .row-name { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .row-sub  { font-size: 11px; color: var(--ink-light); }
+
+    /* Simple list item (replaces heavy table on mobile) */
+    .list-item { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: center; -ms-flex-align: center; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid #E8E6DF; border-bottom: 0.5px solid var(--cream-border); }
+    .list-item:last-child { border-bottom: none; }
+    .list-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .list-body { -webkit-box-flex: 1; -ms-flex: 1; flex: 1; min-width: 0; }
+    .list-title { font-size: 13px; font-weight: 500; }
+    .list-sub   { font-size: 11px; color: var(--ink-light); margin-top: 1px; }
+
+    /* Bar chart */
+    .bar-row { margin-bottom: 10px; }
+    .bar-label { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-pack: justify; -ms-flex-pack: justify; justify-content: space-between; font-size: 12px; margin-bottom: 3px; }
+    .bar-val { color: var(--gold-dark); font-weight: 500; }
+    .bar-track { height: 6px; background: var(--cream-border); border-radius: 3px; overflow: hidden; }
+    .bar-fill  { height: 100%; -webkit-border-radius: 3px; border-radius: 3px; background: #B8935A; background: var(--gold); -webkit-transition: width 0.6s ease; -o-transition: width 0.6s ease; transition: width 0.6s ease; }
+
+    /* Two-column grid */
+    .two-grid { display: -ms-grid; display: grid; -ms-grid-columns: 1fr 12px 1fr; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    /* Timeline */
+    .timeline { padding-left: 18px; border-left: 1.5px solid var(--cream-border); }
+    .tl-item  { position: relative; padding: 0 0 16px 18px; }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-dot   { position: absolute; left: -24px; top: 3px; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); }
+    .tl-date  { font-size: 11px; color: var(--ink-light); margin-bottom: 1px; }
+    .tl-text  { font-size: 13px; }
+
+    /* Progress ring */
+    .ring-wrap { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: center; -ms-flex-align: center; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .ring-label { font-size: 20px; font-weight: 500; font-family: 'Playfair Display', serif; }
+    .ring-sub   { font-size: 11px; color: var(--ink-light); margin-top: 1px; }
+
+    /* Invoice total */
+    .invoice-total { border-top: 1.5px solid #B8935A; border-top: 1.5px solid var(--gold); margin-top: 8px; padding-top: 8px; display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-pack: justify; -ms-flex-pack: justify; justify-content: space-between; -webkit-box-align: center; -ms-flex-align: center; align-items: center; }
+    .invoice-total-amt { font-size: 17px; font-weight: 500; font-family: 'Playfair Display', serif; color: var(--gold-dark); }
+
+    /* Case accent bar */
+    .case-bar { width: 4px; height: 34px; border-radius: 2px; flex-shrink: 0; }
+
+    /* Mobile bottom navigation bar */
+    .mob-bottom-nav {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0;
+      height: var(--mob-bar-h);
+      background: var(--ink);
+      border-top: 0.5px solid rgba(255,255,255,0.08);
+      z-index: 200;
+    }
+    .mob-bottom-nav .mob-nav-inner { display: -webkit-box; display: -ms-flexbox; display: flex; height: 100%; }
+    .mob-nav-item {
+      -webkit-box-flex: 1; -ms-flex: 1; flex: 1;
+      display: -webkit-box; display: -ms-flexbox; display: flex;
+      -webkit-box-orient: vertical; -webkit-box-direction: normal; -ms-flex-direction: column; flex-direction: column;
+      -webkit-box-align: center; -ms-flex-align: center; align-items: center;
+      -webkit-box-pack: center; -ms-flex-pack: center; justify-content: center;
+      gap: 3px; color: #666; font-size: 10px; cursor: pointer;
+      -webkit-transition: color 0.2s; -o-transition: color 0.2s; transition: color 0.2s;
+      background: none; border: none; -webkit-tap-highlight-color: transparent;
+    }
+    .mob-nav-item i { font-size: 20px; }
+    .mob-nav-item.active, .mob-nav-item:hover { color: var(--gold); }
+
+    /* Table scroll wrapper for mobile */
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 480px; }
+    .tbl th {
+      text-align: left; font-size: 11px; font-weight: 500;
+      letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-light);
+      padding: 8px 10px; border-bottom: 0.5px solid var(--cream-border);
+    }
+    .tbl td { padding: 9px 10px; border-bottom: 0.5px solid var(--cream-border); vertical-align: middle; }
+    .tbl tr:last-child td { border-bottom: none; }
+    .tbl tbody tr:hover td { background: var(--cream); }
+
+    /* ── RESPONSIVE ──────────────────────────────────── */
+
+    /* Tablet */
+    @media (max-width: 900px) {
+      .auth-wrap { grid-template-columns: 1fr; }
+      .auth-panel { display: none; }
+      .auth-form-wrap { padding: 2.5rem 2rem; min-height: calc(100vh - var(--nav-h)); }
+      .dash-shell { grid-template-columns: 1fr; }
+      .sidebar { display: none; }              /* hidden — use drawer */
+      .stat-grid { grid-template-columns: repeat(2,1fr); }
+      .nav-tab { font-size: 12px; padding: 5px 10px; }
+    }
+
+    /* Mobile */
+    @media (max-width: 640px) {
+      :root { --nav-h: 52px; }
+      .nav { padding: 0 1rem; }
+      .nav-center { display: none; }           /* tabs hidden on mobile — use bottom nav */
+      .mob-menu-btn { display: flex; }
+      #nav-welcome { font-size: 12px; }
+      #nav-email   { display: none !important; }
+
+      .auth-form-wrap { padding: 1.75rem 1.1rem; }
+      .auth-form-title { font-size: 22px; }
+      .two-col { grid-template-columns: 1fr; gap: 0; }
+      .role-pills { gap: 6px; }
+
+      .dash-main { padding: 1rem; padding-bottom: calc(var(--mob-bar-h) + 1rem); }
+      .dash-header { flex-wrap: wrap; gap: 8px; margin-bottom: 1rem; }
+      .dash-title { font-size: 20px; }
+      .dash-sub   { font-size: 11px; }
+
+      .stat-grid   { grid-template-columns: repeat(2,1fr); gap: 8px; margin-bottom: 1rem; }
+      .stat-grid-3 { grid-template-columns: repeat(2,1fr); }
+      .stat-num    { font-size: 22px; }
+      .stat-card   { padding: 0.85rem; }
+
+      .two-grid { grid-template-columns: 1fr; }
+      .card { margin-bottom: 10px; }
+
+      .mob-bottom-nav { display: block; }
+
+      /* Hide screen-specific nav tabs so bottom nav handles it */
+      .nav-tab[id^="nav-tab-admin"],
+      .nav-tab[id^="nav-tab-lawyer"],
+      .nav-tab[id^="nav-tab-client"] { display: none !important; }
+    }
+
+    @media (max-width: 380px) {
+      .stat-grid { grid-template-columns: repeat(2,1fr); }
+      .auth-form-wrap { padding: 1.5rem 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════
+     TOP NAV
+══════════════════════════════════════════════════════ -->
+<nav class="nav">
+  <div class="nav-brand" onclick="showScreen('login')">
+    <img id="stackly-logo" src="" alt="Stackly"/>
+  </div>
+  <div class="nav-center">
+    <div class="nav-tabs">
+      <button class="nav-tab active" id="nav-tab-login"  onclick="showScreen('login')">Login</button>
+      <button class="nav-tab"        id="nav-tab-signup" onclick="showScreen('signup')">Sign Up</button>
+      <button class="nav-tab"        id="nav-tab-admin"  onclick="showScreen('admin')"  style="display:none"></button>
+      <button class="nav-tab"        id="nav-tab-lawyer" onclick="showScreen('lawyer')" style="display:none"></button>
+      <button class="nav-tab"        id="nav-tab-client" onclick="showScreen('client')" style="display:none"></button>
+    </div>
+  </div>
+  <div class="nav-right">
+    <div id="nav-welcome"></div>
+    <div id="nav-email"></div>
+  </div>
+  <button class="mob-menu-btn" id="mob-menu-btn" onclick="openMobSidebar()" aria-label="Menu">
+    <i class="ti ti-menu-2"></i>
+  </button>
+</nav>
+
+<!-- Mobile sidebar overlay + drawer -->
+<div class="sidebar-overlay" id="mob-overlay" onclick="closeMobSidebar()"></div>
+<div class="sidebar-drawer" id="mob-sidebar"><!-- filled by JS --></div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     LOGIN
+══════════════════════════════════════════════════════ -->
+<div class="screen active" id="screen-login">
+  <div class="auth-wrap">
+    <div class="auth-panel">
+      <div class="auth-panel-title">Justice begins with<br>informed counsel.</div>
+      <div class="auth-panel-sub">Trusted by 2,400+ legal professionals across 18 jurisdictions. Secure, confidential, and built for the modern practice of law.</div>
+      <div class="auth-divider"></div>
+      <div class="auth-stat">
+        <div class="auth-stat-item"><span class="auth-stat-dot"></span>End-to-end encrypted case files</div>
+        <div class="auth-stat-item"><span class="auth-stat-dot"></span>Role-based access control</div>
+        <div class="auth-stat-item"><span class="auth-stat-dot"></span>Bar association compliant</div>
+        <div class="auth-stat-item"><span class="auth-stat-dot"></span>SOC 2 Type II certified</div>
+      </div>
+    </div>
+    <div class="auth-form-wrap">
+      <div class="auth-form-title">Welcome back</div>
+      <div class="auth-form-sub">Sign in to your Stackly account</div>
+      <div class="form-group">
+        <label class="form-label">Full Name <span style="color:var(--danger)">*</span></label>
+        <input class="form-input" type="text" id="login-name" placeholder="John Smith"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email <span style="color:var(--danger)">*</span></label>
+        <input class="form-input" type="email" id="login-email" placeholder="counsel@lawfirm.com"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password <span style="color:var(--danger)">*</span></label>
+        <input class="form-input" type="password" id="login-password" placeholder="••••••••"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Sign in as <span style="color:var(--danger)">*</span></label>
+        <select class="form-select" id="login-role">
+          <option value="">— Select role —</option>
+          <option value="admin">Administrator</option>
+          <option value="lawyer">Lawyer / Attorney</option>
+          <option value="client">Client</option>
+        </select>
+      </div>
+      <div id="login-error" style="display:none;color:var(--danger);font-size:12px;margin-bottom:8px;padding:8px 12px;background:#FCEBEB;border-radius:6px;"></div>
+      <button class="btn-primary" onclick="loginAs()">Sign In →</button>
+      <div style="text-align:right;margin-top:8px">
+        <a href="#" style="font-size:12px;color:var(--ink-light)">Forgot password?</a>
+      </div>
+      <div style="text-align:center;margin-top:1rem;font-size:12px;color:var(--ink-light);letter-spacing:0.04em;text-transform:uppercase;">or continue with</div>
+      <div class="social-row">
+        <a class="social-btn social-fb" href="#" onclick="event.preventDefault();show404();" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.791-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.874v2.25h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
+        </a>
+        <a class="social-btn social-li" href="#" onclick="event.preventDefault();show404();" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a class="social-btn social-tw" href="#" onclick="event.preventDefault();show404();" aria-label="Twitter">
+          <svg viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+        </a>
+      </div>
+      <div class="auth-switch">New to Stackly? <span class="auth-link" onclick="showScreen('signup')">Create account</span></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     SIGN UP
+══════════════════════════════════════════════════════ -->
+<div class="screen" id="screen-signup">
+  <div class="auth-wrap">
+    <div class="auth-panel">
+      <div class="auth-panel-title">Your practice,<br>elevated.</div>
+      <div class="auth-panel-sub">Join thousands of attorneys and clients who trust Stackly for seamless case management and secure communication.</div>
+      <div class="auth-divider"></div>
+      <div class="auth-stat">
+        <div class="auth-stat-item"><span class="auth-stat-dot"></span>Free 30-day trial, no card required</div>
+        <div class="auth-stat-item"><span class="auth-stat-dot"></span>Onboarding support included</div>
+        <div class="auth-stat-item"><span class="auth-stat-dot"></span>Data portability guaranteed</div>
+        <div class="auth-stat-item"><span class="auth-stat-dot"></span>Cancel anytime, no lock-in</div>
+      </div>
+    </div>
+    <div class="auth-form-wrap">
+      <div class="auth-form-title">Create account</div>
+      <div class="auth-form-sub">Choose your role to get started</div>
+      <div class="role-pills">
+        <div class="role-pill" data-role="admin"  onclick="selectRole(this)"><i class="ti ti-shield-check"></i>Admin</div>
+        <div class="role-pill selected" data-role="lawyer" onclick="selectRole(this)"><i class="ti ti-gavel"></i>Lawyer</div>
+        <div class="role-pill" data-role="client" onclick="selectRole(this)"><i class="ti ti-user"></i>Client</div>
+      </div>
+      <div class="two-col">
+        <div class="form-group">
+          <label class="form-label">First name <span style="color:var(--danger)">*</span></label>
+          <input class="form-input" id="signup-fname" placeholder="Alexandra"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last name <span style="color:var(--danger)">*</span></label>
+          <input class="form-input" id="signup-lname" placeholder="Mercer"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email <span style="color:var(--danger)">*</span></label>
+        <input class="form-input" id="signup-email" type="email" placeholder="a.mercer@lawfirm.com"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Bar number / License <span style="color:var(--danger)">*</span></label>
+        <input class="form-input" id="signup-bar" placeholder="NY-2024-001234"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Practice area <span style="color:var(--danger)">*</span></label>
+        <select class="form-select" id="signup-practice">
+          <option value="">— Select —</option>
+          <option>Corporate Law</option><option>Litigation</option><option>Real Estate</option>
+          <option>Family Law</option><option>Criminal Defense</option><option>Intellectual Property</option><option>Other</option>
+        </select>
+      </div>
+      <div class="two-col">
+        <div class="form-group">
+          <label class="form-label">Password <span style="color:var(--danger)">*</span></label>
+          <input class="form-input" id="signup-pass" type="password" placeholder="••••••••"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Confirm <span style="color:var(--danger)">*</span></label>
+          <input class="form-input" id="signup-pass2" type="password" placeholder="••••••••"/>
+        </div>
+      </div>
+      <div id="signup-error" style="display:none;color:var(--danger);font-size:12px;margin-bottom:8px;padding:8px 12px;background:#FCEBEB;border-radius:6px;"></div>
+      <button class="btn-primary" onclick="createAccount()">Create Account →</button>
+      <div class="auth-switch">Already have an account? <span class="auth-link" onclick="showScreen('login')">Sign in</span></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     ADMIN DASHBOARD
+══════════════════════════════════════════════════════ -->
+<div class="screen" id="screen-admin">
+  <div class="dash-shell">
+    <aside class="sidebar" id="sidebar-admin-desk">
+      <div class="sidebar-profile">
+        <div class="avatar" id="admin-avatar" style="background:#E6F1FB;color:#185FA5"></div>
+        <div>
+          <div class="sidebar-name" id="admin-sidebar-name"></div>
+          <div class="sidebar-role">Administrator</div>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Overview</div>
+        <div class="sidebar-item active"><i class="ti ti-layout-dashboard"></i> Dashboard</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-users"></i> Users</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-building"></i> Firm Management</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Operations</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-briefcase"></i> All Cases</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-cash"></i> Billing &amp; Revenue</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-file-text"></i> Documents</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-calendar"></i> Hearings</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">System</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-shield-check"></i> Compliance</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-chart-bar"></i> Analytics</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-settings"></i> Settings</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-item" onclick="signOut()"><i class="ti ti-logout"></i> Sign Out</div>
+      </div>
+    </aside>
+
+    <main class="dash-main">
+      <div class="dash-header">
+        <div>
+          <div class="dash-title">Admin Dashboard</div>
+          <div class="dash-sub">Stackly Legal Platform &nbsp;<span class="badge badge-gold">Administrator</span></div>
+        </div>
+        <button class="btn-sm btn-gold-sm" style="font-size:12px;padding:7px 14px;white-space:nowrap">
+          <i class="ti ti-plus"></i> New User
+        </button>
+      </div>
+
+      <!-- Stats -->
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-num" style="color:var(--gold)">148</div>
+          <div class="stat-label">Active Cases</div>
+          <div class="stat-delta delta-up">↑ 12 this month</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">24</div>
+          <div class="stat-label">Attorneys</div>
+          <div class="stat-delta delta-up">↑ 2 new</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">$2.4M</div>
+          <div class="stat-label">Revenue YTD</div>
+          <div class="stat-delta delta-up">↑ 18%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">6</div>
+          <div class="stat-label">Pending Reviews</div>
+          <div class="stat-delta delta-dn">3 overdue</div>
+        </div>
+      </div>
+
+      <div class="two-grid">
+        <!-- Recent Activity — simplified -->
+        <div class="card">
+          <div class="card-title">Recent Activity <span class="badge badge-gray">Today</span></div>
+          <div class="row">
+            <div class="row-avatar" id="admin-activity-avatar" style="background:#E6F1FB;color:#185FA5"></div>
+            <div class="row-info">
+              <div class="row-name" id="admin-activity-name"></div>
+              <div class="row-sub">Logged in · Just now</div>
+            </div>
+            <span class="badge badge-success">Active</span>
+          </div>
+          <div class="row">
+            <div class="row-avatar" style="background:#EAF3DE;color:#3B6D11">RK</div>
+            <div class="row-info">
+              <div class="row-name">Raj Kumar</div>
+              <div class="row-sub">Uploaded 3 documents · 8:50 AM</div>
+            </div>
+            <span class="badge badge-success">Active</span>
+          </div>
+          <div class="row">
+            <div class="row-avatar" style="background:#FCEBEB;color:#A32D2D">JB</div>
+            <div class="row-info">
+              <div class="row-name">James Brook</div>
+              <div class="row-sub">Access revoked · 7:00 AM</div>
+            </div>
+            <span class="badge badge-danger">Revoked</span>
+          </div>
+        </div>
+
+        <!-- Revenue by practice area -->
+        <div class="card">
+          <div class="card-title">Revenue by Practice Area</div>
+          <div class="bar-row"><div class="bar-label"><span>Corporate Law</span><span class="bar-val">$890K</span></div><div class="bar-track"><div class="bar-fill" style="width:72%"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Litigation</span><span class="bar-val">$640K</span></div><div class="bar-track"><div class="bar-fill" style="width:52%"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Real Estate</span><span class="bar-val">$480K</span></div><div class="bar-track"><div class="bar-fill" style="width:39%"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Family Law</span><span class="bar-val">$390K</span></div><div class="bar-track"><div class="bar-fill" style="width:31%"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Criminal Defense</span><span class="bar-val">$290K</span></div><div class="bar-track"><div class="bar-fill" style="width:23%"></div></div></div>
+        </div>
+      </div>
+
+      <!-- Users — simplified card list instead of heavy table -->
+      <div class="card">
+        <div class="card-title">Users <button class="btn-sm">Manage Roles</button></div>
+        <div class="row">
+          <div class="row-avatar" id="admin-table-avatar" style="background:#E6F1FB;color:#185FA5"></div>
+          <div class="row-info"><div class="row-name" id="admin-table-name"></div><div class="row-sub">Administrator · Active now</div></div>
+          <span class="badge badge-gold">Admin</span>
+        </div>
+        <div class="row">
+          <div class="row-avatar" style="background:#EAF3DE;color:#3B6D11">RK</div>
+          <div class="row-info"><div class="row-name">Raj Kumar</div><div class="row-sub">Lawyer · 12 cases · Today</div></div>
+          <span class="badge badge-success">Active</span>
+        </div>
+        <div class="row">
+          <div class="row-avatar" style="background:#EAF3DE;color:#3B6D11">SC</div>
+          <div class="row-info"><div class="row-name">Sofia Chen</div><div class="row-sub">Lawyer · 9 cases · Yesterday</div></div>
+          <span class="badge badge-success">Active</span>
+        </div>
+        <div class="row">
+          <div class="row-avatar" style="background:#FAEEDA;color:#854F0B">DO</div>
+          <div class="row-info"><div class="row-name">David Okafor</div><div class="row-sub">Lawyer · 7 cases · 2 days ago</div></div>
+          <span class="badge badge-warn">Inactive</span>
+        </div>
+        <div class="row">
+          <div class="row-avatar" style="background:#FCEBEB;color:#A32D2D">JB</div>
+          <div class="row-info"><div class="row-name">James Brook</div><div class="row-sub">Client · 2 cases · 2 days ago</div></div>
+          <span class="badge badge-danger">Revoked</span>
+        </div>
+      </div>
+
+      <!-- Compliance alerts -->
+      <div class="card">
+        <div class="card-title">Compliance Alerts <span class="badge badge-danger">3 Issues</span></div>
+        <div class="list-item">
+          <i class="ti ti-alert-triangle" style="color:var(--danger);font-size:16px;flex-shrink:0"></i>
+          <div class="list-body"><div class="list-title">Bar renewal — David Okafor</div><div class="list-sub">NY-2021-004821 expires June 1, 2026</div></div>
+          <button class="btn-sm">Notify</button>
+        </div>
+        <div class="list-item">
+          <i class="ti ti-alert-triangle" style="color:var(--danger);font-size:16px;flex-shrink:0"></i>
+          <div class="list-body"><div class="list-title">Consent form missing — Brook Matter</div><div class="list-sub">Required before May 18 hearing</div></div>
+          <button class="btn-sm">Resolve</button>
+        </div>
+        <div class="list-item">
+          <i class="ti ti-info-circle" style="color:#185FA5;font-size:16px;flex-shrink:0"></i>
+          <div class="list-body"><div class="list-title">Trust account reconciliation</div><div class="list-sub">Due May 31, 2026</div></div>
+          <button class="btn-sm">View</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Mobile bottom nav -->
+  <nav class="mob-bottom-nav">
+    <div class="mob-nav-inner">
+      <button class="mob-nav-item active" onclick="show404()"><i class="ti ti-layout-dashboard"></i>Dashboard</button>
+      <button class="mob-nav-item" onclick="show404()"><i class="ti ti-users"></i>Users</button>
+      <button class="mob-nav-item" onclick="show404()"><i class="ti ti-briefcase"></i>Cases</button>
+      <button class="mob-nav-item" onclick="show404()"><i class="ti ti-chart-bar"></i>Analytics</button>
+      <button class="mob-nav-item" onclick="openMobSidebar()"><i class="ti ti-menu-2"></i>More</button>
+    </div>
+  </nav>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     LAWYER DASHBOARD
+══════════════════════════════════════════════════════ -->
+<div class="screen" id="screen-lawyer">
+  <div class="dash-shell">
+    <aside class="sidebar" id="sidebar-lawyer-desk">
+      <div class="sidebar-profile">
+        <div class="avatar" id="lawyer-avatar" style="background:#EAF3DE;color:#3B6D11"></div>
+        <div>
+          <div class="sidebar-name" id="lawyer-sidebar-name"></div>
+          <div class="sidebar-role">Attorney</div>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">My Practice</div>
+        <div class="sidebar-item active"><i class="ti ti-layout-dashboard"></i> Dashboard</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-briefcase"></i> My Cases <span class="badge-count">3</span></div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-users"></i> Clients</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Workflow</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-calendar-event"></i> Hearings</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-file-text"></i> Documents</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-message"></i> Messages <span class="badge-count">5</span></div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-clock"></i> Time &amp; Billing</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Tools</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-search"></i> Legal Research</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-settings"></i> Settings</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-item" onclick="signOut()"><i class="ti ti-logout"></i> Sign Out</div>
+      </div>
+    </aside>
+
+    <main class="dash-main">
+      <div class="dash-header">
+        <div>
+          <div class="dash-title" id="lawyer-greeting"></div>
+          <div class="dash-sub" id="lawyer-date-sub"></div>
+        </div>
+        <button class="btn-sm btn-gold-sm" style="font-size:12px;padding:7px 14px;white-space:nowrap">
+          <i class="ti ti-clock"></i> Log Hours
+        </button>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-num" style="color:var(--gold)">12</div>
+          <div class="stat-label">Active Cases</div>
+          <div class="stat-delta delta-dn">3 need action</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">4</div>
+          <div class="stat-label">Hearings</div>
+          <div class="stat-delta">Next: Tomorrow</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">186h</div>
+          <div class="stat-label">Hours Billed</div>
+          <div class="stat-delta delta-up">On track</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">7</div>
+          <div class="stat-label">Pending Tasks</div>
+          <div class="stat-delta delta-dn">2 overdue</div>
+        </div>
+      </div>
+
+      <div class="two-grid">
+        <!-- Active Cases -->
+        <div class="card">
+          <div class="card-title">Active Cases <span class="badge badge-gold">12</span></div>
+          <div class="row">
+            <div class="case-bar" style="background:#185FA5"></div>
+            <div class="row-info"><div class="row-name">Nexus Corp v. DataStream</div><div class="row-sub">Corporate · Hearing May 14</div></div>
+            <span class="badge badge-danger">Urgent</span>
+          </div>
+          <div class="row">
+            <div class="case-bar" style="background:var(--gold)"></div>
+            <div class="row-info"><div class="row-name">Patel Estate Matter</div><div class="row-sub">Probate · Discovery Phase</div></div>
+            <span class="badge badge-info">Active</span>
+          </div>
+          <div class="row">
+            <div class="case-bar" style="background:#3B6D11"></div>
+            <div class="row-info"><div class="row-name">Singh v. Municipal Corp</div><div class="row-sub">Litigation · Evidence Review</div></div>
+            <span class="badge badge-success">On Track</span>
+          </div>
+          <div class="row">
+            <div class="case-bar" style="background:#78716C"></div>
+            <div class="row-info"><div class="row-name">Chen Property Dispute</div><div class="row-sub">Real Estate · Settlement</div></div>
+            <span class="badge badge-gray">Pending</span>
+          </div>
+        </div>
+
+        <!-- Upcoming Hearings -->
+        <div class="card">
+          <div class="card-title">Upcoming Hearings</div>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-date">Tomorrow · 10:00 AM · Court 4B</div>
+              <div class="tl-text">Nexus v. DataStream — Injunction</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot" style="background:#185FA5"></div>
+              <div class="tl-date">May 16 · 2:30 PM · Virtual</div>
+              <div class="tl-text">Patel Estate — Executor Deposition</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot" style="background:#3B6D11"></div>
+              <div class="tl-date">May 20 · 9:00 AM · High Court</div>
+              <div class="tl-text">Singh v. Municipal — Evidence</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot" style="background:#78716C"></div>
+              <div class="tl-date">May 23 · 11:00 AM · Mediation</div>
+              <div class="tl-text">Chen Property — Mediation Session</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pending Tasks — simplified list -->
+      <div class="card">
+        <div class="card-title">Pending Tasks <button class="btn-sm">+ Add</button></div>
+        <div class="list-item">
+          <div class="list-dot" style="background:var(--danger)"></div>
+          <div class="list-body"><div class="list-title">File preliminary injunction motion</div><div class="list-sub">Nexus v. DataStream · Due Today</div></div>
+          <span class="badge badge-danger">Overdue</span>
+        </div>
+        <div class="list-item">
+          <div class="list-dot" style="background:var(--danger)"></div>
+          <div class="list-body"><div class="list-title">Review deposition transcript</div><div class="list-sub">Patel Estate · Due May 14</div></div>
+          <span class="badge badge-warn">Pending</span>
+        </div>
+        <div class="list-item">
+          <div class="list-dot" style="background:#185FA5"></div>
+          <div class="list-body"><div class="list-title">Cross-examination questions</div><div class="list-sub">Singh v. Municipal · Due May 18</div></div>
+          <span class="badge badge-info">In Progress</span>
+        </div>
+        <div class="list-item">
+          <div class="list-dot" style="background:#78716C"></div>
+          <div class="list-body"><div class="list-title">Draft settlement proposal</div><div class="list-sub">Chen Property · Due May 21</div></div>
+          <span class="badge badge-gray">Not Started</span>
+        </div>
+      </div>
+
+      <!-- Time Log — simplified -->
+      <div class="card">
+        <div class="card-title">Time Log — This Week <span class="badge badge-gold">38.5h</span></div>
+        <div class="list-item">
+          <div class="list-dot" style="background:var(--gold)"></div>
+          <div class="list-body"><div class="list-title">Nexus v. DataStream · Motion drafting</div><div class="list-sub">May 13 · 3.5h</div></div>
+          <span class="badge badge-success">Billable</span>
+        </div>
+        <div class="list-item">
+          <div class="list-dot" style="background:var(--gold)"></div>
+          <div class="list-body"><div class="list-title">Patel Estate · Transcript review</div><div class="list-sub">May 13 · 2.0h</div></div>
+          <span class="badge badge-success">Billable</span>
+        </div>
+        <div class="list-item">
+          <div class="list-dot" style="background:var(--gold)"></div>
+          <div class="list-body"><div class="list-title">Singh v. Municipal · Evidence prep</div><div class="list-sub">May 12 · 4.0h</div></div>
+          <span class="badge badge-success">Billable</span>
+        </div>
+        <div class="list-item">
+          <div class="list-dot" style="background:#78716C"></div>
+          <div class="list-body"><div class="list-title">Admin · Team case review</div><div class="list-sub">May 12 · 1.5h</div></div>
+          <span class="badge badge-gray">Non-billable</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <nav class="mob-bottom-nav">
+    <div class="mob-nav-inner">
+      <button class="mob-nav-item active" onclick="show404()"><i class="ti ti-layout-dashboard"></i>Dashboard</button>
+      <button class="mob-nav-item" onclick="show404()"><i class="ti ti-briefcase"></i>Cases</button>
+      <button class="mob-nav-item" onclick="show404()"><i class="ti ti-message"></i>Messages</button>
+      <button class="mob-nav-item" onclick="show404()"><i class="ti ti-clock"></i>Billing</button>
+      <button class="mob-nav-item" onclick="openMobSidebar()"><i class="ti ti-menu-2"></i>More</button>
+    </div>
+  </nav>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     CLIENT DASHBOARD
+══════════════════════════════════════════════════════ -->
+<div class="screen" id="screen-client">
+  <div class="dash-shell">
+    <aside class="sidebar" id="sidebar-client-desk">
+      <div class="sidebar-profile">
+        <div class="avatar" id="client-avatar" style="background:#FAEEDA;color:#854F0B"></div>
+        <div>
+          <div class="sidebar-name" id="client-sidebar-name"></div>
+          <div class="sidebar-role">Client</div>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">My Account</div>
+        <div class="sidebar-item active"><i class="ti ti-layout-dashboard"></i> Overview</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-briefcase"></i> My Case</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-message"></i> Messages <span class="badge-count">2</span></div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Documents</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-file-text"></i> Case Files</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-signature"></i> Sign Documents <span class="badge-count">3</span></div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Billing</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-receipt"></i> Invoices</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-credit-card"></i> Payments</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-settings"></i> Settings</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-item" onclick="signOut()"><i class="ti ti-logout"></i> Sign Out</div>
+      </div>
+    </aside>
+
+    <main class="dash-main">
+      <div class="dash-header">
+        <div>
+          <div class="dash-title" id="client-greeting"></div>
+          <div class="dash-sub">Your legal matters at a glance &nbsp;<span class="badge badge-gray">Client</span></div>
+        </div>
+        <button class="btn-sm btn-gold-sm" style="font-size:12px;padding:7px 14px;white-space:nowrap">
+          <i class="ti ti-message"></i> Message Lawyer
+        </button>
+      </div>
+
+      <div class="stat-grid stat-grid-3">
+        <div class="stat-card">
+          <div class="stat-num" style="color:var(--gold)">1</div>
+          <div class="stat-label">Active Case</div>
+          <div class="stat-delta delta-up">Proceeding well</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">$4,200</div>
+          <div class="stat-label">Balance Due</div>
+          <div class="stat-delta delta-dn">Due May 31</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Docs to Sign</div>
+          <div class="stat-delta">Action required</div>
+        </div>
+      </div>
+
+      <div class="two-grid">
+        <!-- Case overview -->
+        <div class="card">
+          <div class="card-title">Case Overview</div>
+          <div class="ring-wrap">
+            <svg width="72" height="72" viewBox="0 0 80 80">
+              <circle cx="40" cy="40" r="32" fill="none" stroke="#E8E6DF" stroke-width="7"/>
+              <circle cx="40" cy="40" r="32" fill="none" stroke="#B8935A" stroke-width="7"
+                stroke-dasharray="201" stroke-dashoffset="60" stroke-linecap="round" transform="rotate(-90 40 40)"/>
+            </svg>
+            <div>
+              <div class="ring-label">70%</div>
+              <div class="ring-sub">Case Progress</div>
+              <div style="margin-top:5px"><span class="badge badge-info">Discovery Done</span></div>
+            </div>
+          </div>
+          <div class="list-item">
+            <i class="ti ti-user" style="color:var(--gold-dark);font-size:16px;flex-shrink:0"></i>
+            <div class="list-body"><div class="list-title">Assigned Attorney</div><div class="list-sub">Raj Kumar — Senior Attorney</div></div>
+            <button class="btn-sm">Contact</button>
+          </div>
+          <div class="list-item">
+            <i class="ti ti-calendar" style="color:var(--gold-dark);font-size:16px;flex-shrink:0"></i>
+            <div class="list-body"><div class="list-title">Next Hearing</div><div class="list-sub">May 16, 2026 · 2:30 PM · Virtual</div></div>
+          </div>
+          <div class="list-item">
+            <i class="ti ti-building" style="color:var(--gold-dark);font-size:16px;flex-shrink:0"></i>
+            <div class="list-body"><div class="list-title">Court</div><div class="list-sub">Superior Court, New York County</div></div>
+          </div>
+        </div>
+
+        <!-- Documents & Invoice -->
+        <div>
+          <div class="card">
+            <div class="card-title">Documents Needing Action <span class="badge badge-danger">3</span></div>
+            <div class="list-item">
+              <i class="ti ti-signature" style="color:var(--danger);font-size:16px;flex-shrink:0"></i>
+              <div class="list-body"><div class="list-title">Consent to Represent</div><div class="list-sub">Signature required</div></div>
+              <button class="btn-sm btn-gold-sm">Sign</button>
+            </div>
+            <div class="list-item">
+              <i class="ti ti-signature" style="color:var(--danger);font-size:16px;flex-shrink:0"></i>
+              <div class="list-body"><div class="list-title">Settlement Authority Form</div><div class="list-sub">Signature required</div></div>
+              <button class="btn-sm btn-gold-sm">Sign</button>
+            </div>
+            <div class="list-item">
+              <i class="ti ti-file-upload" style="color:var(--ink-light);font-size:16px;flex-shrink:0"></i>
+              <div class="list-body"><div class="list-title">Property Deed (2019)</div><div class="list-sub">Upload for review</div></div>
+              <button class="btn-sm">Upload</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Latest Invoice <span class="badge badge-danger">Due May 31</span></div>
+            <div class="list-item">
+              <div class="list-body"><div class="list-title">Legal fees — April 2026</div></div>
+              <span style="font-weight:500;font-size:13px">$3,200</span>
+            </div>
+            <div class="list-item">
+              <div class="list-body"><div class="list-title">Court filing fees</div></div>
+              <span style="font-weight:500;font-size:13px">$600</span>
+            </div>
+            <div class="list-item">
+              <div class="list-body"><div class="list-title">Disbursements</div></div>
+              <span style="font-weight:500;font-size:13px">$400</span>
+            </div>
+            <div class="invoice-total">
+              <span style="font-weight:500;font-size:14px">Total Due</span>
+              <span class="invoice-total-amt">$4,200</span>
+            </div>
+            <button class="btn-primary" style="margin-top:10px">Pay Now →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Case Timeline — simplified -->
+      <div class="card">
+        <div class="card-title">Case Timeline</div>
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-dot" style="background:#3B6D11"></div><div class="tl-date">Jan 8, 2026</div><div class="tl-text">Case filed · Retainer signed</div></div>
+          <div class="tl-item"><div class="tl-dot" style="background:#3B6D11"></div><div class="tl-date">Feb 14, 2026</div><div class="tl-text">Discovery initiated · Documents requested</div></div>
+          <div class="tl-item"><div class="tl-dot" style="background:#3B6D11"></div><div class="tl-date">Apr 3, 2026</div><div class="tl-text">Discovery complete · Expert witness identified</div></div>
+          <div class="tl-item"><div class="tl-dot" style="background:var(--gold)"></div><div class="tl-date">May 16, 2026 — Upcoming</div><div class="tl-text">Executor deposition (virtual)</div></div>
+          <div class="tl-item"><div class="tl-dot" style="background:#B4B2A9"></div><div class="tl-date">Aug 2026 — Estimated</div><div class="tl-text">Trial (subject to scheduling &amp; settlement)</div></div>
+        </div>
+      </div>
+
+      <!-- Recent messages — simplified -->
+      <div class="card">
+        <div class="card-title">Messages from Your Attorney <button class="btn-sm">View All</button></div>
+        <div class="row">
+          <div class="row-avatar" style="background:#EAF3DE;color:#3B6D11">RK</div>
+          <div class="row-info">
+            <div class="row-name">Raj Kumar · May 12</div>
+            <div class="row-sub">Deposition confirmed May 16. Please review the attached summary before then.</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="row-avatar" style="background:#EAF3DE;color:#3B6D11">RK</div>
+          <div class="row-info">
+            <div class="row-name">Raj Kumar · May 8</div>
+            <div class="row-sub">Discovery complete. We're in a strong position — I'll call Thursday.</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <nav class="mob-bottom-nav">
+    <div class="mob-nav-inner">
+      <button class="mob-nav-item active" onclick="show404()"><i class="ti ti-layout-dashboard"></i>Overview</button>
+      <button class="mob-nav-item" onclick="show404()"><i class="ti ti-briefcase"></i>My Case</button>
+      <button class="mob-nav-item" onclick="show404()"><i class="ti ti-message"></i>Messages</button>
+      <button class="mob-nav-item" onclick="show404()"><i class="ti ti-receipt"></i>Invoices</button>
+      <button class="mob-nav-item" onclick="openMobSidebar()"><i class="ti ti-menu-2"></i>More</button>
+    </div>
+  </nav>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════════ -->
+<script>
+  const SCREEN_IDS = ['login','signup','admin','lawyer','client'];
+
+  /* ── Logo ─────────────────────────────────────────── */
+  const _STACKLY_LOGO = 'data:image/webp;base64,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';
+  window.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('stackly-logo').src = _STACKLY_LOGO;
+    window._logoUrl = _STACKLY_LOGO;
+
+    // Dashboard buttons → 404 (except sign-out / social)
+    document.querySelectorAll('.dash-main button, .dash-main .btn-sm, .dash-main .btn-primary, .dash-main .btn-gold-sm').forEach(btn => {
+      btn.addEventListener('click', e => { e.stopPropagation(); show404(); });
+    });
+    document.querySelectorAll('.mob-bottom-nav button').forEach(btn => {
+      btn.addEventListener('click', e => { e.stopPropagation(); });
+    });
+  });
+
+  /* ── Screen routing ───────────────────────────────── */
+  function showScreen(id) {
+    SCREEN_IDS.forEach(s => document.getElementById('screen-'+s).classList.toggle('active', s===id));
+    SCREEN_IDS.forEach(s => { const t=document.getElementById('nav-tab-'+s); if(t) t.classList.toggle('active', s===id); });
+    const isAuth = id==='login'||id==='signup';
+    document.getElementById('nav-welcome').style.display = isAuth ? 'none' : 'block';
+    document.getElementById('nav-email').style.display   = isAuth ? 'none' : 'block';
+    document.getElementById('mob-menu-btn').style.display = isAuth ? 'none' : '';
+    closeMobSidebar();
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  /* ── Dashboard tab ────────────────────────────────── */
+  function activateDashboardTab(role, label) {
+    ['admin','lawyer','client'].forEach(r => {
+      const t = document.getElementById('nav-tab-'+r);
+      if (!t) return;
+      t.style.display  = r===role ? '' : 'none';
+      if (r===role) t.textContent = label;
+    });
+  }
+
+  /* ── Helpers ──────────────────────────────────────── */
+  function getInitials(name) {
+    const p = name.trim().split(/\s+/);
+    return p.length===1 ? p[0].substring(0,2).toUpperCase() : (p[0][0]+p[p.length-1][0]).toUpperCase();
+  }
+  function getGreeting() {
+    const h = new Date().getHours();
+    return h<12 ? 'Good morning' : h<17 ? 'Good afternoon' : 'Good evening';
+  }
+  function fmtDate() {
+    return new Date().toLocaleDateString('en-US',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  }
+
+  /* ── Populate dashboards from sign-in data ────────── */
+  function populateDashboards(fullName, email) {
+    const ini   = getInitials(fullName);
+    const first = fullName.trim().split(/\s+/)[0];
+
+    // Admin
+    ['admin-avatar','admin-activity-avatar'].forEach(id => document.getElementById(id).textContent = ini);
+    document.getElementById('admin-table-avatar') && (document.getElementById('admin-table-avatar').textContent = ini);
+    document.getElementById('admin-sidebar-name').textContent  = fullName;
+    document.getElementById('admin-activity-name').textContent = fullName;
+    document.getElementById('admin-table-name').textContent    = fullName;
+
+    // Lawyer
+    document.getElementById('lawyer-avatar').textContent       = ini;
+    document.getElementById('lawyer-sidebar-name').textContent = fullName;
+    document.getElementById('lawyer-greeting').textContent     = 'Welcome, ' + first;
+    document.getElementById('lawyer-date-sub').innerHTML       = fmtDate() + ' &nbsp;<span class="badge badge-info">Attorney</span>';
+
+    // Client
+    document.getElementById('client-avatar').textContent       = ini;
+    document.getElementById('client-sidebar-name').textContent = fullName;
+    document.getElementById('client-greeting').textContent     = 'Welcome, ' + first;
+
+    // Nav
+    document.getElementById('nav-welcome').textContent = 'Welcome, ' + first + '!';
+    document.getElementById('nav-email').textContent   = email;
+  }
+
+  /* ── Mobile sidebar drawer ────────────────────────── */
+  let _currentRole = null;
+  const SIDEBAR_CONTENTS = {
+    admin: `
+      <div class="sidebar-profile">
+        <div class="avatar" style="background:#E6F1FB;color:#185FA5" id="mob-admin-avatar"></div>
+        <div><div class="sidebar-name" id="mob-admin-name"></div><div class="sidebar-role">Administrator</div></div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Overview</div>
+        <div class="sidebar-item active" onclick="closeMobSidebar()"><i class="ti ti-layout-dashboard"></i> Dashboard</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-users"></i> Users</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-building"></i> Firm Management</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-briefcase"></i> All Cases</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-chart-bar"></i> Analytics</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-settings"></i> Settings</div>
+      </div>
+      <div class="sidebar-section"><div class="sidebar-item" onclick="signOut()"><i class="ti ti-logout"></i> Sign Out</div></div>`,
+    lawyer: `
+      <div class="sidebar-profile">
+        <div class="avatar" style="background:#EAF3DE;color:#3B6D11" id="mob-lawyer-avatar"></div>
+        <div><div class="sidebar-name" id="mob-lawyer-name"></div><div class="sidebar-role">Attorney</div></div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">My Practice</div>
+        <div class="sidebar-item active" onclick="closeMobSidebar()"><i class="ti ti-layout-dashboard"></i> Dashboard</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-briefcase"></i> My Cases <span class="badge-count">3</span></div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-users"></i> Clients</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-calendar-event"></i> Hearings</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-message"></i> Messages <span class="badge-count">5</span></div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-search"></i> Legal Research</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-settings"></i> Settings</div>
+      </div>
+      <div class="sidebar-section"><div class="sidebar-item" onclick="signOut()"><i class="ti ti-logout"></i> Sign Out</div></div>`,
+    client: `
+      <div class="sidebar-profile">
+        <div class="avatar" style="background:#FAEEDA;color:#854F0B" id="mob-client-avatar"></div>
+        <div><div class="sidebar-name" id="mob-client-name"></div><div class="sidebar-role">Client</div></div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">My Account</div>
+        <div class="sidebar-item active" onclick="closeMobSidebar()"><i class="ti ti-layout-dashboard"></i> Overview</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-briefcase"></i> My Case</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-message"></i> Messages <span class="badge-count">2</span></div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-signature"></i> Sign Documents <span class="badge-count">3</span></div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-receipt"></i> Invoices</div>
+        <div class="sidebar-item" onclick="show404()"><i class="ti ti-settings"></i> Settings</div>
+      </div>
+      <div class="sidebar-section"><div class="sidebar-item" onclick="signOut()"><i class="ti ti-logout"></i> Sign Out</div></div>`
+  };
+
+  function openMobSidebar() {
+    if (!_currentRole) return;
+    const drawer = document.getElementById('mob-sidebar');
+    drawer.innerHTML = SIDEBAR_CONTENTS[_currentRole] || '';
+    // Fill in dynamic name/initials
+    const ini  = document.getElementById(_currentRole+'-avatar')?.textContent || '';
+    const name = document.getElementById(_currentRole+'-sidebar-name')?.textContent || '';
+    const avEl = drawer.querySelector('[id^="mob-"][id$="-avatar"]');
+    const nmEl = drawer.querySelector('[id^="mob-"][id$="-name"]');
+    if (avEl) avEl.textContent = ini;
+    if (nmEl) nmEl.textContent = name;
+    document.getElementById('mob-overlay').classList.add('open');
+    drawer.classList.add('open');
+  }
+  function closeMobSidebar() {
+    document.getElementById('mob-overlay').classList.remove('open');
+    document.getElementById('mob-sidebar').classList.remove('open');
+  }
+
+  /* ── Auth ─────────────────────────────────────────── */
+  function selectRole(el) {
+    document.querySelectorAll('.role-pill').forEach(p => p.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  function loginAs() {
+    const nameEl  = document.getElementById('login-name');
+    const emailEl = document.getElementById('login-email');
+    const passEl  = document.getElementById('login-password');
+    const roleEl  = document.getElementById('login-role');
+    const errBox  = document.getElementById('login-error');
+    const errors  = [];
+    [nameEl,emailEl,passEl,roleEl].forEach(el => el.style.borderColor='');
+
+    if (!nameEl.value.trim())  errors.push('Full name is required.');
+    if (!emailEl.value.trim()) errors.push('Email is required.');
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim())) errors.push('Enter a valid email.');
+    if (!passEl.value.trim())  errors.push('Password is required.');
+    if (!roleEl.value)         errors.push('Please select a role.');
+
+    if (errors.length) {
+      errBox.innerHTML = errors.join('<br>'); errBox.style.display='block';
+      [nameEl,emailEl,passEl,roleEl].forEach(el => { if(!el.value.trim()) el.style.borderColor='var(--danger)'; });
+      return;
+    }
+    errBox.style.display = 'none';
+    [nameEl,emailEl,passEl,roleEl].forEach(el => el.style.borderColor='');
+
+    const name  = nameEl.value.trim();
+    const email = emailEl.value.trim();
+    const role  = roleEl.value;
+    const first = name.split(' ')[0];
+    const lbl   = {admin:'Admin',lawyer:'Lawyer',client:'Client'};
+
+    _currentRole = role;
+    populateDashboards(name, email);
+    activateDashboardTab(role, first+"'s "+lbl[role]);
+    showScreen(role);
+  }
+
+  function createAccount() {
+    const fname  = document.getElementById('signup-fname');
+    const lname  = document.getElementById('signup-lname');
+    const email  = document.getElementById('signup-email');
+    const bar    = document.getElementById('signup-bar');
+    const prac   = document.getElementById('signup-practice');
+    const pass   = document.getElementById('signup-pass');
+    const pass2  = document.getElementById('signup-pass2');
+    const errBox = document.getElementById('signup-error');
+    const fields = [fname,lname,email,bar,prac,pass,pass2];
+    const errors = [];
+    fields.forEach(f => f.style.borderColor='');
+
+    if (!fname.value.trim())  { errors.push('First name required.'); fname.style.borderColor='var(--danger)'; }
+    if (!lname.value.trim())  { errors.push('Last name required.'); lname.style.borderColor='var(--danger)'; }
+    if (!email.value.trim())  { errors.push('Email required.'); email.style.borderColor='var(--danger)'; }
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { errors.push('Enter a valid email.'); email.style.borderColor='var(--danger)'; }
+    if (!bar.value.trim())    { errors.push('Bar number required.'); bar.style.borderColor='var(--danger)'; }
+    if (!prac.value)          { errors.push('Select a practice area.'); prac.style.borderColor='var(--danger)'; }
+    if (!pass.value.trim())   { errors.push('Password required.'); pass.style.borderColor='var(--danger)'; }
+    if (!pass2.value.trim())  { errors.push('Confirm your password.'); pass2.style.borderColor='var(--danger)'; }
+    else if (pass.value!==pass2.value) { errors.push('Passwords do not match.'); [pass,pass2].forEach(e=>e.style.borderColor='var(--danger)'); }
+
+    if (errors.length) { errBox.innerHTML=errors.join('<br>'); errBox.style.display='block'; return; }
+    errBox.style.display = 'none';
+
+    const pill = document.querySelector('.role-pill.selected');
+    const role = pill ? pill.getAttribute('data-role') : 'lawyer';
+    const fullName = fname.value.trim()+' '+lname.value.trim();
+    const first    = fname.value.trim();
+    const lbl      = {admin:'Admin',lawyer:'Lawyer',client:'Client'};
+
+    _currentRole = role;
+    populateDashboards(fullName, email.value.trim());
+    activateDashboardTab(role, first+"'s "+lbl[role]);
+    showScreen(role);
+  }
+
+  /* ── Sign out ─────────────────────────────────────── */
+  function signOut() {
+    _currentRole = null;
+    ['admin','lawyer','client'].forEach(r => {
+      const t = document.getElementById('nav-tab-'+r);
+      if (t) { t.style.display='none'; t.textContent=''; }
+    });
+    showScreen('login');
+  }
+
+  /* ── 404 overlay ──────────────────────────────────── */
+  function show404() {
+    const ex = document.getElementById('overlay-404'); if (ex) ex.remove();
+    const ov = document.createElement('div');
+    ov.id = 'overlay-404';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:9999;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:fadeIn 0.25s ease;padding:2rem;';
+    ov.innerHTML = `
+      <div style="text-align:center;max-width:420px;">
+        <img src="${window._logoUrl||''}" alt="Stackly" style="height:40px;margin-bottom:1.5rem;opacity:0.7;"/>
+        <div style="font-size:88px;font-weight:700;font-family:'Playfair Display',serif;color:var(--gold);line-height:1;">404</div>
+        <div style="font-size:20px;color:#CCC;margin:14px 0 6px;font-family:'Playfair Display',serif;">Page Not Found</div>
+        <div style="font-size:13px;color:#666;margin-bottom:1.5rem;line-height:1.7;">This feature is not available yet.<br>We're working hard to bring it soon.</div>
+        <button onclick="document.getElementById('overlay-404').remove()"
+          style="padding:11px 28px;background:var(--gold);color:#FFF;border:none;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;"
+          onmouseover="this.style.background='var(--gold-dark)'" onmouseout="this.style.background='var(--gold)'">← Go Back</button>
+      </div>`;
+    document.body.appendChild(ov);
+  }
+</script>
+</body>
+</html>
